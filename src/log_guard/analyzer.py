@@ -54,3 +54,7 @@ def format_report(failures: dict[str, int], suspicious: list[str]) -> str:
     for ip in suspicious:
         lines.append(f"  - {ip} ({failures[ip]} failed attempts)")
     return "\n".join(lines)
+
+def build_summary_dict(failures: dict[str, int], suspicious: list[str]) -> dict[str, object]:
+    """Return structured summary data for future JSON export."""
+    return {"failures": failures, "suspicious_ips": suspicious}
